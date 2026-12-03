@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" role="img" aria-label="Lila">
+ <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="92"><stop offset="0" stop-color="#9a6fd0"/><stop offset="1" stop-color="#6d3fa6"/></linearGradient></defs>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="15">
+  <g stroke="#FFB39A" transform="translate(0 5)">
+   <path d="M30 28V84H66"/><path d="M84 52V84"/><path d="M106 24V84"/><circle cx="141" cy="68" r="17"/><path d="M158 52V84"/>
+  </g>
+  <g stroke="url(#g)">
+   <path d="M30 28V84H66"/><path d="M84 52V84"/><path d="M106 24V84"/><circle cx="141" cy="68" r="17"/><path d="M158 52V84"/>
+  </g>
+ </g>
+ <!-- heart dot on the i -->
+ <path d="M84 40c-9-6-12-12-8-17 3-3 7-2 8 1 1-3 5-4 8-1 4 5 1 11-8 17z" fill="#FFB39A" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+ <!-- signature bow on the L -->
+ <g transform="translate(30 22)"><path d="M0 0L-16-9V9Z M0 0L16-9V9Z" fill="#B99AE8" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle r="5" fill="#FFB39A" stroke="#fff" stroke-width="2.5"/></g>
+</svg>
