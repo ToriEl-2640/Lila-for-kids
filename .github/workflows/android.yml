@@ -17,7 +17,7 @@ jobs:
       - name: Install Capacitor, font and speech plugin
         run: |
           BASE="@capacitor/core @capacitor/cli @capacitor/android @capacitor/assets @fontsource-variable/nunito"
-          npm install --no-save --legacy-peer-deps $BASE @capacitor-community/text-to-speech || npm install --no-save --legacy-peer-deps $BASE
+          npm install --legacy-peer-deps $BASE @capacitor-community/text-to-speech || npm install --legacy-peer-deps $BASE
       - run: npm run build:web
       - name: Bundle the Nunito font
         run: |
