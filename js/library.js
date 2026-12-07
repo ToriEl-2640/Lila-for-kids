@@ -1,4 +1,4 @@
-import {S,me,route,go,act,esc,top,speak,toast,award,celebrate,bar,favBtn,isLocked,isDisabled,lockBadge,persist,onLeave,isFav} from './core.js';
+import {playTTS,stopTTS,ttsAvailable,S,me,route,go,act,esc,top,speak,toast,award,celebrate,bar,favBtn,isLocked,isDisabled,lockBadge,persist,onLeave,isFav} from './core.js';
 import {STORIES,SONGS,VIDEOS,AGES} from './content.js';
 import {char} from './art.js';
 
@@ -44,12 +44,11 @@ route('/story/:id',id=>{
   const finish=()=>{playing=false;pp.textContent='▶';p.progress['story-'+id]=0;const res=award('story-'+id,'Story: '+s.title);celebrate({title:'The end!',sub:'You finished the story.',res,buttons:[{label:'More stories',go:'/library/stories'},{label:'Read again',act:'again',alt:true}]})};
   const readPage=()=>{
    draw();
-   if(!playing||!window.speechSynthesis)return;
-   speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.pages[i]);u.rate=.8;u.pitch=1.1;
-   u.onend=()=>{if(!playing)return;if(i<s.pages.length-1){i++;readPage()}else finish()};speechSynthesis.speak(u);
+   if(!playing||!ttsAvailable())return;
+   playTTS(s.pages[i],.8,1.1,()=>{if(!playing)return;if(i<s.pages.length-1){i++;readPage()}else finish()});
   };
-  const stop=()=>{playing=false;pp.textContent='▶';speechSynthesis&&speechSynthesis.cancel()};
-  pp.onclick=()=>{if(playing){stop()}else{if(!S.parent.settings.narration||!window.speechSynthesis){toast('Narration is off. Use the arrows to read.');return}playing=true;pp.textContent='⏸';readPage()}};
+  const stop=()=>{playing=false;pp.textContent='▶';stopTTS()};
+  pp.onclick=()=>{if(playing){stop()}else{if(!S.parent.settings.narration||!ttsAvailable()){toast('Narration is off. Use the arrows to read.');return}playing=true;pp.textContent='⏸';readPage()}};
   el.querySelector('#rep').onclick=()=>{i=0;readPage()};
   el.querySelector('#prev').onclick=()=>{if(i>0){i--;readPage()}};
   el.querySelector('#next').onclick=()=>{if(i<s.pages.length-1){i++;readPage()}else finish()};
@@ -69,9 +68,8 @@ route('/audio/:id',id=>{
  <div class="btnrow">${[['Slow',.65],['Normal',.8],['Quick',.95]].map(([l,r])=>`<button class="btn alt sm ${r===.8?'sel':''}" data-r="${r}">${l}</button>`).join('')}</div></div>`,el=>{
   const pp=el.querySelector('#pp'),pos=el.querySelector('#pos');
   const draw=()=>{el.querySelector('.bar i').style.width=((i+1)/s.pages.length*100)+'%';pos.textContent=`Part ${i+1} of ${s.pages.length}`;p.progress['story-'+id]=i;persist()};
-  const play=()=>{draw();if(!playing)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.pages[i]);u.rate=rate;u.pitch=1.1;
-   u.onend=()=>{if(!playing)return;if(i<s.pages.length-1){i++;play()}else{playing=false;pp.textContent='▶';p.progress['story-'+id]=0;const res=award('story-'+id,'Listened: '+s.title);celebrate({title:'The end!',sub:'Lovely listening.',res,buttons:[{label:'More audiobooks',go:'/library/audio'}]})}};speechSynthesis.speak(u)};
-  pp.onclick=()=>{if(!window.speechSynthesis||!S.parent.settings.narration)return toast('Narration is off in Settings.');playing=!playing;pp.textContent=playing?'⏸':'▶';if(playing)play();else speechSynthesis.cancel()};
+  const play=()=>{draw();if(!playing)return;playTTS(s.pages[i],rate,1.1,()=>{if(!playing)return;if(i<s.pages.length-1){i++;play()}else{playing=false;pp.textContent='▶';p.progress['story-'+id]=0;const res=award('story-'+id,'Listened: '+s.title);celebrate({title:'The end!',sub:'Lovely listening.',res,buttons:[{label:'More audiobooks',go:'/library/audio'}]})}})};
+  pp.onclick=()=>{if(!ttsAvailable()||!S.parent.settings.narration)return toast('Narration is off in Settings.');playing=!playing;pp.textContent=playing?'⏸':'▶';if(playing)play();else stopTTS()};
   el.querySelector('#prev').onclick=()=>{if(i>0)i--;play()};el.querySelector('#next').onclick=()=>{if(i<s.pages.length-1)i++;play()};
   el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;el.querySelectorAll('[data-r]').forEach(z=>z.classList.toggle('sel',z===b));if(playing)play()});
   draw();onLeave(()=>{playing=false});
@@ -87,9 +85,8 @@ route('/song/:id',id=>{
  <div class="lyrics">${s.lines.map((l,j)=>`<p data-l="${j}">${esc(l)}</p>`).join('')}</div>
  <div class="ctrl"><button class="roundb big" id="pp">▶</button></div><p class="hint">🎵 Music tracks are a placeholder. Lyrics are read aloud.</p></div>`,el=>{
   const lines=[...el.querySelectorAll('[data-l]')],pp=el.querySelector('#pp');
-  const say=()=>{lines.forEach((l,j)=>l.classList.toggle('on',j===k));if(!playing)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.lines[k]);u.rate=.85;u.pitch=1.3;
-   u.onend=()=>{if(!playing)return;if(k<lines.length-1){k++;say()}else{playing=false;k=0;pp.textContent='▶';lines.forEach(l=>l.classList.remove('on'));const res=award('song-'+id,'Song: '+s.title);celebrate({title:'What a lovely song!',sub:'Great singing!',res,buttons:[{label:'More songs',go:'/library/songs'}]})}};speechSynthesis.speak(u)};
-  pp.onclick=()=>{if(!window.speechSynthesis||!S.parent.settings.narration)return toast('Narration is off in Settings.');playing=!playing;pp.textContent=playing?'⏸':'▶';if(playing)say();else speechSynthesis.cancel()};
+  const say=()=>{lines.forEach((l,j)=>l.classList.toggle('on',j===k));if(!playing)return;playTTS(s.lines[k],.85,1.3,()=>{if(!playing)return;if(k<lines.length-1){k++;say()}else{playing=false;k=0;pp.textContent='▶';lines.forEach(l=>l.classList.remove('on'));const res=award('song-'+id,'Song: '+s.title);celebrate({title:'What a lovely song!',sub:'Great singing!',res,buttons:[{label:'More songs',go:'/library/songs'}]})}})};
+  pp.onclick=()=>{if(!ttsAvailable()||!S.parent.settings.narration)return toast('Narration is off in Settings.');playing=!playing;pp.textContent=playing?'⏸':'▶';if(playing)say();else stopTTS()};
   onLeave(()=>{playing=false});
  }];
 });

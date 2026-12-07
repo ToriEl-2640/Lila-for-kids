@@ -1,4 +1,4 @@
-import {S,me,route,go,act,esc,top,speak,toast,award,celebrate,bar,stars,drawPad,isLocked,isDisabled,open,lockBadge,shuffle,onLeave} from './core.js';
+import {sfx,S,me,route,go,act,esc,top,speak,toast,award,celebrate,bar,stars,drawPad,isLocked,isDisabled,open,lockBadge,shuffle,onLeave} from './core.js';
 import {TOPICS,LETTERS,LETTER_WORDS,COUNT_ITEMS,WORLDS,AGES} from './content.js';
 import {char} from './art.js';
 
@@ -51,8 +51,8 @@ export function quizUI(items,{title,back,doneId,label,after,n=5}){
    speak(prompt);let tried=false;
    box.querySelector('[data-act=qsay]').onclick=()=>speak(prompt);
    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    if(items[b.dataset.q]===q){b.classList.add('good');if(!tried)right++;box.querySelector('#fb').textContent='You\'re learning! ⭐';speak('Great exploring!');i++;setTimeout(show,1100)}
-    else{tried=true;b.classList.add('again');box.querySelector('#fb').textContent="Let's try again!";speak("Let's try again!")}
+    if(items[b.dataset.q]===q){b.classList.add('good');sfx('good');if(!tried)right++;box.querySelector('#fb').textContent='You\'re learning! ⭐';speak('Great exploring!');i++;setTimeout(show,1100)}
+    else{tried=true;b.classList.add('again');sfx('again');box.querySelector('#fb').textContent="Let's try again!";speak("Let's try again!")}
    });
   };
   show();
@@ -101,7 +101,7 @@ route('/number/:n',n=>{
   const cnt=el.querySelector('#cnt');
   el.querySelectorAll('.obj').forEach(b=>b.onclick=()=>{
    if(b.classList.contains('counted'))return;
-   b.classList.add('counted');c++;cnt.textContent=c;speak(String(c));
+   b.classList.add('counted');sfx('pop');c++;cnt.textContent=c;speak(String(c));
    if(c===n){setTimeout(()=>{const res=award('number-'+n,'Number '+n);
     celebrate({title:n+'! You counted them all!',sub:'Great exploring!',res,buttons:[{label:'Next number →',go:'/number/'+(n%20+1)},{label:'All numbers',go:'/numbers',alt:true}]})},900)}
   });

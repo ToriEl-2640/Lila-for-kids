@@ -1,4 +1,4 @@
-import {S,me,route,go,act,esc,top,speak,toast,award,celebrate,bar,drawPad,isLocked,isDisabled,lockBadge,shuffle,render,persist,closeOverlay} from './core.js';
+import {sfx,S,me,route,go,act,esc,top,speak,toast,award,celebrate,bar,drawPad,isLocked,isDisabled,lockBadge,shuffle,render,persist,closeOverlay} from './core.js';
 import {TOPICS} from './content.js';
 import {char} from './art.js';
 import {quizUI} from './learn.js';
@@ -36,9 +36,9 @@ route('/game/memory',()=>{
    b.classList.add('flip');const c=cards[b.dataset.i];
    if(!first){first={b,c};return}
    moves++;
-   if(first.c.t===c.t){const a=first.b;first=null;a.classList.add('match');b.classList.add('match');found++;speak(c.t);fb.textContent=`${c.t}! You're learning!`;
+   if(first.c.t===c.t){const a=first.b;first=null;a.classList.add('match');b.classList.add('match');sfx('good');found++;speak(c.t);fb.textContent=`${c.t}! You're learning!`;
     if(found===base.length)setTimeout(()=>{const res=award('game-memory','Memory Match');celebrate({title:'You found them all!',sub:'Great exploring!',res,buttons:[{label:'Play again',act:'again'},{label:'More games',go:'/play',alt:true}]})},800)}
-   else{lock=true;fb.textContent="Let's try again!";const a=first.b;first=null;setTimeout(()=>{a.classList.remove('flip');b.classList.remove('flip');lock=false},900)}
+   else{lock=true;sfx('again');fb.textContent="Let's try again!";const a=first.b;first=null;setTimeout(()=>{a.classList.remove('flip');b.classList.remove('flip');lock=false},900)}
   });
  }];
 });
@@ -60,8 +60,8 @@ route('/game/odd',()=>{
    box.innerHTML=`<p class="hint">Round ${r+1} of ${N}</p><h2>${q}</h2><div class="opts four">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span>${o.e}</span></button>`).join('')}</div><p class="fb" id="fb">${S.parent.settings.captions?q:''}</p>`;
    speak(q);
    box.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{
-    if(opts[btn.dataset.i].odd){btn.classList.add('good');box.querySelector('#fb').textContent="You're learning! ⭐";speak('You found it!');r++;setTimeout(show,1000)}
-    else{btn.classList.add('again');box.querySelector('#fb').textContent="Let's try again!"}
+    if(opts[btn.dataset.i].odd){btn.classList.add('good');sfx('good');box.querySelector('#fb').textContent="You're learning! ⭐";speak('You found it!');r++;setTimeout(show,1000)}
+    else{btn.classList.add('again');sfx('again');box.querySelector('#fb').textContent="Let's try again!"}
    });
   };show();
  }];
@@ -81,8 +81,8 @@ route('/game/sort',()=>{
    si.textContent=items[i].e;pb.style.width=(i/items.length*100)+'%';
   };
   el.querySelectorAll('.bin').forEach(b=>b.onclick=()=>{
-   if(items[i].b===b.dataset.b){fb.textContent="You're learning! ⭐";speak(b.dataset.b);i++;next()}
-   else{fb.textContent="Let's try again!";speak("Let's try again")}
+   if(items[i].b===b.dataset.b){sfx('good');fb.textContent="You're learning! ⭐";speak(b.dataset.b);i++;next()}
+   else{sfx('again');fb.textContent="Let's try again!";speak("Let's try again")}
   });next();
  }];
 });

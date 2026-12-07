@@ -96,7 +96,7 @@ route('/settings',()=>{
  ${sw('set:narration',T.narration,'Narration','Read activities and stories aloud using the device voice.')}
  ${sw('set:captions',T.captions,'Captions','Show text with stories and questions.')}
  ${sw('set:largeText',T.largeText,'Larger text','Easier to read.')}
- ${sw('set:sound',false,'Sound effects & music','Not built yet (placeholder).',true)}
+ ${sw('set:sound',T.sound,'Sound effects','Taps, stars and cheers.')}
  <div class="trow"><div><b>Language</b><small>English only for now. More languages are planned.</small></div><span>English</span></div>
  <div class="list"><button data-go="/parent/content">🧩 Content controls</button><button data-go="/parent/time">⏱ Screen time</button><button data-go="/privacy">🛡 Privacy Policy</button><button data-go="/terms">📄 Terms of Use</button><button data-go="/help">❓ Help</button><button data-go="/about">💜 About Lila</button></div>
  <h3>Offline</h3><p class="hint">After the first load, lessons, games and stories work without internet. Choosing individual downloads is not built yet.</p>

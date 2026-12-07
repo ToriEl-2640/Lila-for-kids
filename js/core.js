@@ -19,7 +19,7 @@ let cleanup=null;
 export const onLeave=f=>{cleanup=f};
 export function render(){
  if(cleanup){try{cleanup()}catch(e){}cleanup=null}
- window.speechSynthesis&&speechSynthesis.cancel();
+ stopTTS();
  let path=location.hash.slice(1)||'/';
  let m,r;
  for(r of routes){m=path.match(r.re);if(m)break}
@@ -51,18 +51,28 @@ document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');
  if(g){go(g.dataset.go)}
 });
-// ---------- Speech ----------
-export function speak(text){
- if(!S.parent.settings.narration||!window.speechSynthesis)return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);u.rate=.85;u.pitch=1.15;
- speechSynthesis.speak(u);
+// ---------- Speech (native Android TTS when available, else the browser voice) ----------
+const nativeTTS=()=>{try{return window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?window.Capacitor.registerPlugin('TextToSpeech'):null}catch(e){return null}};
+export const ttsAvailable=()=>!!(nativeTTS()||window.speechSynthesis);
+export function stopTTS(){const n=nativeTTS();try{n?n.stop():window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+export function playTTS(text,rate=.85,pitch=1.1,onend){
+ const n=nativeTTS();
+ if(n){n.speak({text,lang:'en-US',rate,pitch,volume:1,category:'ambient'}).then(()=>onend&&onend()).catch(()=>onend&&onend());return}
+ if(!window.speechSynthesis)return onend&&onend();
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=rate;u.pitch=pitch;if(onend)u.onend=onend;speechSynthesis.speak(u);
 }
-export function speakThen(text,done){
- if(!S.parent.settings.narration||!window.speechSynthesis){return false}
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);u.rate=.85;u.pitch=1.1;u.onend=done;speechSynthesis.speak(u);return true;
+export function speak(text){if(!S.parent.settings.narration||!ttsAvailable())return;stopTTS();playTTS(text,.85,1.15)}
+// ---------- Sound effects (generated, no audio files needed) ----------
+let actx;
+const SFX={tap:[[700,0,.06,'sine',.05]],pop:[[800,0,.07,'sine',.07]],good:[[659,0,.12,'sine',.1],[880,.11,.2,'sine',.1]],again:[[330,0,.16,'triangle',.08],[294,.15,.22,'triangle',.08]],star:[[523,0,.1,'sine',.1],[659,.1,.1,'sine',.1],[784,.2,.1,'sine',.1],[1047,.3,.35,'sine',.1]]};
+export function sfx(name){
+ if(!S.parent.settings.sound)return;
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+  const t0=actx.currentTime;
+  for(const [f,off,dur,type,vol] of SFX[name]||[]){const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0+off);g.gain.linearRampToValueAtTime(vol,t0+off+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+off+dur);o.connect(g);g.connect(actx.destination);o.start(t0+off);o.stop(t0+off+dur+.02)}
+ }catch(e){}
 }
+document.addEventListener('click',e=>{if(e.target.closest('button,a'))sfx('tap')},true);
 // ---------- Premium / locks / parent controls ----------
 export const isLocked=x=>!!x.premium&&!S.parent.premium;
 export const isDisabled=id=>S.parent.disabled.includes(id);
@@ -99,7 +109,7 @@ export function celebrate({title,sub='',res,buttons}){
  ${res?`<p class="gain">+${res.stars} ${res.stars===1?'star':'stars'}</p>`:''}${badges}
  <div class="btnrow">${buttons.map(b=>`<button class="btn ${b.alt?'alt':''}" ${b.go?`data-go="${b.go}"`:`data-act="${b.act}"`} data-close="1">${b.label}</button>`).join('')}</div></div>`;
  o.classList.add('show');
- speak(title);
+ sfx('star');speak(title);
 }
 export function closeOverlay(){const o=$('#overlay');o.classList.remove('show');o.innerHTML=''}
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeOverlay()},true);
