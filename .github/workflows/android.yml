@@ -14,9 +14,10 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
-      - run: npm install --no-save @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets @fontsource-variable/nunito
-      - name: Install text-to-speech plugin
-        run: npm install --no-save --legacy-peer-deps @capacitor-community/text-to-speech
+      - name: Install Capacitor, font and speech plugin
+        run: |
+          BASE="@capacitor/core @capacitor/cli @capacitor/android @capacitor/assets @fontsource-variable/nunito"
+          npm install --no-save --legacy-peer-deps $BASE @capacitor-community/text-to-speech || npm install --no-save --legacy-peer-deps $BASE
       - run: npm run build:web
       - name: Bundle the Nunito font
         run: |
