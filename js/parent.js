@@ -106,23 +106,8 @@ act('wipe',()=>{if(confirm('Erase every profile and setting on this device?')){r
 
 // ----- Info pages -----
 const info=(title,back,html)=>`${top(title,back)}<div class="stack prose">${html}</div>`;
-route('/privacy',()=>info('Privacy Policy','/settings',`<p class="hint">Last updated: December 2026 · Draft: have a lawyer review before release.</p>
-<h3>The short version</h3><p>Lila does not collect your child's data. Everything stays on your device.</p>
-<h3>What Lila saves on this device</h3><ul><li>Your child's name or nickname, age group and avatar</li><li>Lessons and games finished, stars and badges</li><li>Favourites and saved drawings</li><li>Your settings</li></ul>
-<h3>What Lila never does</h3><ul><li>No ads</li><li>No tracking or analytics</li><li>No location, camera or microphone use</li><li>No chat or social features</li><li>No sharing of data with anyone</li></ul>
-<h3>Your control</h3><ul><li>Delete a child's profile any time: Parent area → Child profiles.</li><li>Erase everything: Parent area → Settings → Erase all data.</li><li>Uninstalling the app also removes the data.</li></ul>
-<h3>If this changes</h3><p>Before we add accounts, online features or purchases, we will update this policy and ask for your consent first.</p>
-<h3>Contact</h3><p>[Add your support email here before release]</p>
-<p><a href="#/terms">Read the Terms of Use</a></p>`),{public:true});
-route('/terms',()=>info('Terms of Use','/settings',`<p class="hint">Last updated: December 2026 · Draft: have a lawyer review before release.</p>
-<h3>Who these are for</h3><p>Lila is for children, used with a parent or guardian. By using Lila you confirm you are the parent or guardian, or you have their permission.</p>
-<h3>What you can do</h3><p>Use Lila for personal, non-commercial learning at home or in the classroom.</p>
-<h3>Please don't</h3><ul><li>Copy, resell or change the app or its content</li><li>Try to get around the parent controls</li></ul>
-<h3>Lila Plus</h3><ul><li>Plus is optional and can only be bought by a grown-up.</li><li>Prices and renewal terms are shown before you pay.</li><li>You can cancel any time in your app store account.</li><li>Refunds follow the app store's rules.</li></ul>
-<h3>Learning, not medical advice</h3><p>Lila is a fun learning tool. It does not diagnose or measure a child's development. Always supervise young children, especially for activities with real objects.</p>
-<h3>Content</h3><p>Stories, songs and images belong to Lila or its licensors. Drawings your child makes stay private on your device.</p>
-<h3>Changes and liability</h3><p>We may update the app and these terms. We provide Lila "as is" and are not responsible for losses beyond what the law requires us to cover.</p>
-<h3>Contact</h3><p>[Add your support email and company name here before release]</p>
-<p><a href="#/privacy">Read the Privacy Policy</a></p>`),{public:true});
-route('/help',()=>info('Help','/settings',`<ul><li><b>Parent area:</b> tap 🔒 on Home and answer the question.</li><li><b>No voice?</b> Check the device volume and that Narration is on in Settings.</li><li><b>Add another child:</b> Parent area → Child profiles.</li><li><b>Lila Plus:</b> Parent area → Lila Plus.</li></ul>`),{public:true});
+const rules=a=>`<ul class="rules">${a.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join('')}</ul>`;
+route('/privacy',()=>info('Privacy Policy','/settings',`<h2>Your child's data stays on your phone</h2>${rules([['🔒','We do not collect your child\'s data.'],['🤝','We do not share it with anyone.'],['🚫','No ads. No tracking. No chat.'],['📵','No camera, microphone or location.'],['🗑️','Delete a profile or all data any time in the Parent area.'],['✉️','Questions? [Add your support email]']])}<p class="hint">Draft. Please have it reviewed before release.</p>`),{public:true});
+route('/terms',()=>info('Terms of Use','/settings',`<h2>Simple rules</h2>${rules([['🧒','Lila is for children, used with a grown-up.'],['📚','Use it for learning at home or at school.'],['✋','Please do not copy or sell the app.'],['⭐','Lila Plus is optional. Only a grown-up can buy it. Cancel any time in your app store.'],['💛','Lila is for fun learning. It is not medical advice.'],['🔄','We may update these terms. We will tell you if it matters.']])}<p class="hint">Draft. Please have it reviewed before release.</p>`),{public:true});
+route('/help',()=>info('Help','/settings',`<h2>Need a hand?</h2>${rules([['🔒','Parent area: tap the lock on Home.'],['🔊','No voice? Turn up the volume and check Narration in Settings.'],['👧','Add a child: Parent area → Child profiles.'],['⭐','Lila Plus: Parent area → Lila Plus.']])}`),{public:true});
 route('/about',()=>info('About Lila','/settings',`<div class="center">${char('lila',120)}<h2>Lila — Your Little Learning Buddy</h2><p>Learn • Play • Grow Together!</p><p class="hint">Prototype v0.1. Characters are placeholder drawings until the final art is added.</p></div>`),{public:true});

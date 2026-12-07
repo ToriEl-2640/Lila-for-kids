@@ -13,14 +13,14 @@ route('/',()=>{
 route('/welcome',()=>{
  S.draft={};
  return `<section class="welcome"><img class="logoimg sm" src="assets/logo.svg" alt="Lila">${char('lila',190,'wave')}
- <h1>Welcome to Lila!</h1><p>Let's discover something wonderful today.</p>
+ <h1>Welcome to Lila!</h1><p>Let's discover something wonderful.</p>
  <button class="btn big" data-go="/age">Get Started →</button>
  ${S.profiles.length?`<button class="btn ghost" data-go="/home">Back to my learners</button>`:''}
  <p class="fine">Parents: Lila keeps all data on this device. <a href="#/privacy">Privacy</a> · <a href="#/terms">Terms</a></p></section>`;
 },{public:true});
 
 route('/age',()=>[`${top('How old is your little learner?','/welcome')}<div class="stack">
- <p class="hint">We'll personalise the experience.</p>
+ 
  ${AGES.map(a=>`<button class="agecard ${S.draft.age===a.id?'sel':''}" data-act="pickAge" data-id="${a.id}"><span class="agee">${a.emoji}</span><b>${a.label}</b><small>${a.sub}</small></button>`).join('')}
  <p class="hint" id="agenote">${AGES.find(a=>a.id===S.draft.age)?.guide||''}</p>
  <button class="btn big" data-act="ageNext">Next</button></div>`],{public:true});
@@ -31,7 +31,7 @@ route('/profile-new',()=>{
  if(!S.draft.age)return go('/age');
  const sel=S.draft.avatar||'lila';
  return [`${top("Let's create a profile!",'/age')}<div class="stack">
- <p class="hint">Choose an avatar and add a name or nickname.</p>
+ <p class="hint">Pick an avatar and a name.</p>
  <div class="avgrid">${[...KINDS.filter(k=>k!=='bunny'),'bunny',...EMOJI_AVATARS].map(a=>`<button class="avopt ${a===sel?'sel':''}" data-act="pickAv" data-id="${a}" aria-label="Avatar ${a}">${avatar(a,58)}</button>`).join('')}</div>
  <label class="field">Name or nickname<input id="nm" maxlength="20" placeholder="Little Learner" autocomplete="off" value="${esc(S.draft.name||'')}"></label>
  <label class="check"><input type="checkbox" id="consent"> <span>I am the parent or guardian and I agree to the <a href="#/privacy">Privacy Policy</a> and <a href="#/terms">Terms</a>. Lila saves progress only on this device.</span></label>
@@ -50,7 +50,7 @@ act('profNext',()=>{
 route('/interests',()=>{
  if(!S.draft.name)return go('/profile-new');
  const sel=S.draft.interests||[];
- return `${top('What do you love?','/profile-new')}<div class="stack"><p class="hint">Pick as many as you like (optional).</p>
+ return `${top('What do you love?','/profile-new')}<div class="stack"><p class="hint">Pick any you like.</p>
  <div class="chips">${INTERESTS.map(([k,e,l])=>`<button class="chip ${sel.includes(k)?'sel':''}" data-act="pickInt" data-id="${k}"><span>${e}</span>${l}</button>`).join('')}</div>
  <button class="btn big" data-act="intNext">Next</button></div>`;
 },{public:true});
@@ -88,7 +88,7 @@ route('/home',()=>{
   <button class="iconbtn" data-go="/profile" aria-label="Profile">${avatar(p.avatar,44)}</button>
   <button class="iconbtn" data-go="/gate/${encodeURIComponent('/parent')}" aria-label="Parent area">🔒</button></header>
  ${age<=1?`<p class="note">👨‍👩‍👧 Parent-led mode: ${AGES[age].guide}</p>`:''}
- <div class="hero"><div><small>Today's Adventure</small><h2>Let's learn the letter ${L}!</h2><p>${lw} starts with ${L}. About 3 minutes.</p>
+ <div class="hero"><div><small>Today's Adventure</small><h2>Let's learn the letter ${L}!</h2><p>${lw} starts with ${L}.</p>
   <button class="btn" data-go="/letter/${L}">Play →</button></div><div class="heroart"><div class="bigletter">${L}</div><div class="heroemoji">${le}</div></div></div>
  ${recent.length?`<h3>Continue learning</h3><div class="hscroll">${recent.map(r=>`<div class="mini">${esc(r.label)}</div>`).join('')}</div>`:''}
  <h3>Recommended for you</h3><div class="hscroll">${rec.map(t=>`<button class="mini topic" data-act="openTopic" data-id="${t.id}"><span>${t.emoji}</span>${t.title}${lockBadge(t)}</button>`).join('')}</div>

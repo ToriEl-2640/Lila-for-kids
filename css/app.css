@@ -1,6 +1,7 @@
+@font-face{font-family:"Nunito";src:url("../fonts/nunito.woff2") format("woff2");font-weight:200 1000;font-display:swap}
 :root{--lav:#B99AE8;--deep:#8054B6;--peach:#FFB39A;--soft:#FFE0D2;--cream:#FFF8EF;--sky:#A9DDF5;--green:#CDE8C5;--yel:#FFE7A3;--ink:#3b2a55;--r:22px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#e9dcff;font-family:"Nunito","Quicksand","Trebuchet MS",system-ui,sans-serif;color:var(--ink);font-size:17px}
+html,body{margin:0;height:100%;background:#e9dcff;font-family:"Nunito","Quicksand","Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;color:var(--ink);font-size:18px;line-height:1.55;letter-spacing:.015em}
 body.large{font-size:20px}
 #app{max-width:480px;height:100%;margin:0 auto;background:var(--cream);display:flex;flex-direction:column;position:relative;box-shadow:0 0 40px #8054b633;overflow:hidden}
 #screen{flex:1;overflow-y:auto;overflow-x:hidden;background:linear-gradient(#f3eaff,var(--cream) 220px)}
@@ -118,3 +119,17 @@ small{display:block;opacity:.7;font-size:.78em}a{color:var(--deep)}
 .loader.wide{width:220px}
 .reader{background:#ffffffb0;border-radius:28px;margin:8px 12px;padding:16px}
 .prose h3{padding:0;margin:.9em 0 .2em}.prose p,.prose ul{margin:.2em 0}
+
+/* ---- v0.3 calmer, more spacious text ---- */
+body{font-weight:600}h1,h2,h3{line-height:1.25;letter-spacing:.01em}h2{font-size:1.35em}h3{margin:1em 0 .4em}
+.stack{gap:18px;padding:16px 20px}.pad2{gap:16px;padding:16px 20px}
+.hint{font-weight:600;opacity:.8;margin:.2em 0;line-height:1.5}
+.btn{font-weight:800;letter-spacing:.02em}
+.hero{padding:20px}.hero p{margin:6px 0 14px}
+.tile{gap:6px;padding:16px 10px}.cat{font-size:.75em;line-height:1.3}
+.list button,.trow,.prow{padding:16px 18px}.trow small{margin-top:2px}
+.rules{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.rules li{background:#fff;border-radius:20px;padding:16px 18px;font-size:1.05em;display:grid;grid-template-columns:36px 1fr;align-items:center;box-shadow:0 2px 8px #8054b61a}
+.rules li span{font-size:1.5em}
+.prose h2{margin:.2em 0 .6em;text-align:center;color:var(--deep)}
+.hscroll{scroll-padding-left:16px}

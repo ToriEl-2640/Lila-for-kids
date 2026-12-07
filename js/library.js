@@ -11,9 +11,9 @@ const songCard=s=>`<button class="scard" data-act="openItem" data-kind="song" da
 route('/library',()=>{go('/library/stories');return ''},{nav:'library'});
 route('/library/:tab',tab=>{
  const p=me();let body='';
- if(tab==='stories')body=`<div class="stack"><p class="hint">Bedtime, friendship, adventure and learning stories.</p>${STORIES.map(s=>storyCard(s)).join('')}</div>`;
- else if(tab==='audio')body=`<div class="stack"><p class="hint">Listen with your eyes closed or while you draw.</p>${STORIES.map(s=>storyCard(s,'audio')).join('')}${p.progress.last?`<p class="hint">Resume: ${esc(STORIES.find(s=>s.id===p.progress.last)?.title||'')}</p>`:''}</div>`;
- else if(tab==='songs')body=`<div class="stack"><p class="hint">Nursery-style songs. Music tracks are not included yet, so lyrics are read aloud.</p>${SONGS.map(songCard).join('')}</div>`;
+ if(tab==='stories')body=`<div class="stack"><p class="hint">Pick a story.</p>${STORIES.map(s=>storyCard(s)).join('')}</div>`;
+ else if(tab==='audio')body=`<div class="stack"><p class="hint">Just listen.</p>${STORIES.map(s=>storyCard(s,'audio')).join('')}${p.progress.last?`<p class="hint">Resume: ${esc(STORIES.find(s=>s.id===p.progress.last)?.title||'')}</p>`:''}</div>`;
+ else if(tab==='songs')body=`<div class="stack"><p class="hint">Lyrics are read aloud. Music is coming.</p>${SONGS.map(songCard).join('')}</div>`;
  else if(tab==='videos')body=`<div class="stack"><p class="hint">Short educational videos. ${S.parent.blockVideos?'🔒 A grown-up must approve videos first.':''}</p>${VIDEOS.map(v=>`<button class="scard" data-act="openItem" data-kind="video" data-id="${v.id}"><div class="cover">${v.emoji}</div><div><b>${v.title}</b><small>${v.cat} · placeholder</small></div><span class="playb">▶</span></button>`).join('')}</div>`;
  else{
   const fs=STORIES.filter(s=>isFav('story-'+s.id)),fo=SONGS.filter(s=>isFav('song-'+s.id));
